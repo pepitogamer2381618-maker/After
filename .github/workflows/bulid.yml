@@ -8,8 +8,16 @@ on:
 
 jobs:
   build:
-    name: Android64
+    name: ${{ matrix.label }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: GD-2.2081-Android64
+            path: ./gd-2.2081
+          - label: GD-2.2091-Android64
+            path: ./gd-2.2091
 
     steps:
       - name: Checkout
@@ -19,12 +27,14 @@ jobs:
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
+          path: ${{ matrix.path }}
           target: Android64
           sdk: given
 
-      - name: Upload mod
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: After-Frames-Android64
-          path: ${{ steps.build.outputs.build-output }}/*.geode
+          name: After-Frames-${{ matrix.label }}
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
           
