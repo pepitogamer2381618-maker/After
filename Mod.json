@@ -1,0 +1,12 @@
+
+{
+  "geode": "v5.11.2",
+  "version": "v1.0.0",
+  "id": "pepitogamer.afterframes",
+  "name": "After Frames",
+  "developer": "PepitoGamer",
+  "description": "Frame precision tools for Geometry Dash.",
+  "gd": {
+    "android": "2.2081"
+  }
+}
