@@ -1,7 +1,6 @@
-
 {
-  "geode": "v5.11.2",
-  "version": "v1.0.0",
+  "geode": "5.11.2",
+  "version": "1.0.0",
   "id": "pepitogamer.afterframes",
   "name": "After Frames",
   "developer": "PepitoGamer",
